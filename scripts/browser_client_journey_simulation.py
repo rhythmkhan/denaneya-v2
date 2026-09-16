@@ -13,6 +13,8 @@ if hasattr(sys.stdout, 'reconfigure'):
 
 from playwright.sync_api import sync_playwright
 
+import utils.transport
+import utils.session
 ARTIFACT_DIR = r"C:\Users\mdama\.gemini\antigravity\brain\c1a6925d-84ef-4c47-8570-b1bed299caec\.tempmediaStorage"
 os.makedirs(ARTIFACT_DIR, exist_ok=True)
 

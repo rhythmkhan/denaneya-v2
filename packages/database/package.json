@@ -16,7 +16,7 @@
     "./seeds/runner": "./src/seeds/seedRunner.js"
   },
   "scripts": {
-    "build": "node -e \"console.log('[database] Package ready.')\"",
+    "build": "node init && node -e \"console.log('[database] Package ready.')\"",
     "migrate": "node src/migrate.js",
     "seed": "node src/seeds/index.js",
     "reset": "node src/migrate.js --reset && node src/seeds/index.js",

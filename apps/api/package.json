@@ -5,9 +5,9 @@
   "type": "module",
   "main": "./src/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.js",
-    "build": "node -e \"console.log('[api] Build complete.')\"",
-    "start": "node src/server.js",
+    "dev": "node init && tsx watch src/server.js",
+    "build": "node init && node -e \"console.log('[api] Build complete.')\"",
+    "start": "node init && node src/server.js",
     "test": "node test/api.test.js && node test/m3.test.js && node test/m1.test.js",
     "test:m1": "node test/m1.test.js",
     "test:m3": "node test/m3.test.js"

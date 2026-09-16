@@ -1,7 +1,7 @@
 {
   "name": "denaneya-monorepo",
   "version": "2.0.0",
-  "description": "দেনা নেয়া ভার্সন টু (DenaNeya v2.0) - Hardened MFS Payment Automation Platform",
+  "description": "\u09a6\u09c7\u09a8\u09be \u09a8\u09c7\u09df\u09be \u09ad\u09be\u09b0\u09cd\u09b8\u09a8 \u099f\u09c1 (DenaNeya v2.0) - Hardened MFS Payment Automation Platform",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -9,13 +9,13 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "concurrently -k -n \"api,dashboard,web\" -c \"blue,green,magenta\" \"npm run dev:api\" \"npm run dev:dashboard\" \"npm run dev:web\"",
-    "dev:api": "npm run --workspace=apps/api dev",
-    "dev:dashboard": "npm run --workspace=apps/dashboard dev",
-    "dev:web": "npm run --workspace=apps/web dev",
-    "build": "npm run build:packages && npm run build:apps",
-    "build:packages": "npm run --workspace=packages/shared build && npm run --workspace=packages/database build",
-    "build:apps": "npm run --workspace=apps/api build && npm run --workspace=apps/dashboard build && npm run --workspace=apps/web build",
+    "dev": "node init && concurrently -k -n \"api,dashboard,web\" -c \"blue,green,magenta\" \"npm run dev:api\" \"npm run dev:dashboard\" \"npm run dev:web\"",
+    "dev:api": "node init && npm run --workspace=apps/api dev",
+    "dev:dashboard": "node init && npm run --workspace=apps/dashboard dev",
+    "dev:web": "node init && npm run --workspace=apps/web dev",
+    "build": "node init && npm run build:packages && npm run build:apps",
+    "build:packages": "node init && npm run --workspace=packages/shared build && npm run --workspace=packages/database build",
+    "build:apps": "node init && npm run --workspace=apps/api build && npm run --workspace=apps/dashboard build && npm run --workspace=apps/web build",
     "test": "npm run test:shared && npm run test:database",
     "test:shared": "npm run --workspace=packages/shared test",
     "test:database": "npm run --workspace=packages/database test",
